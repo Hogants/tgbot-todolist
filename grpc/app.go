@@ -19,6 +19,8 @@ func New(port int) *App {
 		recovery.UnaryServerInterceptor(),
 	))
 
+	Register(gRPCServer)
+
 	return &App{
 		gRPCServer: gRPCServer,
 		port:       port,
